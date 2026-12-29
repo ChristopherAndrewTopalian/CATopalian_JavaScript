@@ -270,9 +270,11 @@ hr
 
 audio {
     width: 300px;
+    height: 20px;
     /* Inverts light colors to dark while keeping contrast intact */
-    filter: invert(90%) hue-rotate(180deg); 
+    filter: invert(90%) hue-rotate(180deg);
     border-radius: 50px; /* rounds the edges cleanly */
+    opacity: 0.6;
 }
 
 /* Syntax Highlighting Colors */

@@ -40,7 +40,41 @@
     <hr class="tech-divider">
 
     <div class="example-module">
-<pre><code class="custom-code">let fleet = [
+<pre><code class="custom-code">// Example 1: ES5 Version
+
+let fleet = [
+    { name: "Enterprise", cost: 1500000.50 },
+    { name: "Defiant", cost: 2500000 },
+    { name: "Voyager", cost: 3500000.75 }
+];
+
+// WARNING: Calling toLocaleString directly on objects fails!
+let badReport = fleet.toLocaleString();
+console.log(badReport); 
+// Result: "[object Object],[object Object],[object Object]"
+
+// THE FIX: Map the numbers into a standard array first, then localize!
+let usReport = fleet.map(function(ship) {
+    return ship.cost;
+}).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+console.log(usReport); 
+// Result: "$1,500,000.50,$2,500,000.00,$3,500,000.75"
+
+// Translate the exact same array data into formatted Euros for a German locale
+let euroReport = fleet.map(function(ship) {
+    return ship.cost;
+}).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
+console.log(euroReport); 
+// Result: "1.500.000,50 €,2.500.000,00 €,3.500.000,75 €"
+</code></pre>
+    </div>
+
+    <hr class="largeDivider">
+
+    <div class="example-module">
+<pre><code class="custom-code">// Example 2: ES6 Version
+
+let fleet = [
     { name: "Enterprise", cost: 1500000.50 },
     { name: "Defiant", cost: 2500000 },
     { name: "Voyager", cost: 3500000.75 }
@@ -54,17 +88,24 @@ console.log(badReport);
 // THE FIX: Map the numbers into a standard array first, then localize!
 let usReport = fleet.map(ship => ship.cost).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 console.log(usReport); 
-// Result: "$1,500,000.50, $2,500,000.00, $3,500,000.75"
+// Result: "$1,500,000.50,$2,500,000.00,$3,500,000.75"
 
 // Translate the exact same array data into formatted Euros for a German locale
 let euroReport = fleet.map(ship => ship.cost).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
 console.log(euroReport); 
-// Result: "1.500.000,50 €, 2.500.000,00 €, 3.500.000,75 €"
+// Result: "1.500.000,50 €,2.500.000,00 €,3.500.000,75 €"
 </code></pre>
     </div>
 
     <div class="technical-specs">
-        <h4><b> Syntax </b></h4>
+        <h4><b> Syntax (ES5 Version) </b></h4>
+        <pre><code class="custom-code">array.map(function(element) {
+    return element.property;
+}).toLocaleString(locales, /* optional: */ options)</code></pre>
+
+        <hr class="tech-divider">
+
+        <h4><b> Syntax (ES6 Version) </b></h4>
         <pre><code class="custom-code">array.map(element => element.property).toLocaleString(locales, /* optional: */ options)</code></pre>
 
         <hr class="tech-divider">
