@@ -17,7 +17,10 @@ function injectHighlighterStyles()
         /* The Code Box */
         code.custom-code {
             display: block;
-            white-space: pre; 
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+            max-width: 100%;
+            box-sizing: border-box;
             background-color: rgb(0, 0, 0);
             color: white;
             padding: 20px;
@@ -25,10 +28,9 @@ function injectHighlighterStyles()
             border-radius: 10px;
             border: 1px solid rgb(80, 80, 80);
             font-family: Arial;
+            /* Consolas, monospace; */
             font-size: 20px;
         }
-
-        // Consolas, monospace;
 
         /* The Colors */
         .pink { color: rgb(255, 192, 203); }
