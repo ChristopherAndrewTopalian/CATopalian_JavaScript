@@ -40,7 +40,36 @@
     <hr class="tech-divider">
 
     <div class="example-module">
-<pre><code class="custom-code">let fleet = [
+<pre><code class="custom-code">// Example 1: ES5 Version
+
+let fleet = [
+    { name: "Enterprise", sector: 10 },
+    { name: "Defiant", sector: 45 },
+    { name: "Voyager", sector: 99 }
+];
+
+// WARNING: Calling toString directly on objects creates a garbled transmission!
+let badTransmission = fleet.toString();
+
+console.log(badTransmission); 
+// Result: "[object Object],[object Object],[object Object]"
+
+// THE FIX: Map the sector coordinates into a standard array first, then convert!
+let goodTransmission = fleet.map(function(ship) {
+    return ship.sector;
+}).toString();
+
+console.log(goodTransmission); 
+// Result: "10,45,99"
+</code></pre>
+    </div>
+
+    <hr class="largeDivider">
+
+    <div class="example-module">
+<pre><code class="custom-code">// Example 2: ES6 Version
+
+let fleet = [
     { name: "Enterprise", sector: 10 },
     { name: "Defiant", sector: 45 },
     { name: "Voyager", sector: 99 }
@@ -61,7 +90,14 @@ console.log(goodTransmission);
     </div>
 
     <div class="technical-specs">
-        <h4><b> Syntax </b></h4>
+        <h4><b> Syntax (ES5 Version) </b></h4>
+        <pre><code class="custom-code">array.map(function(element) {
+    return element.property;
+}).toString()</code></pre>
+
+        <hr class="tech-divider">
+
+        <h4><b> Syntax (ES6 Version) </b></h4>
         <pre><code class="custom-code">array.map(element => element.property).toString()</code></pre>
 
         <hr class="tech-divider">
