@@ -457,6 +457,8 @@ const syntaxRules = {
         control: ["if", "else", "do", "while", "for", "forEach", "break", "continue", "return"],
         commentPattern: /(\/\/.*)/g 
     },
+
+    // === PYTHON ===
     py: {
         methods: [
             "print",
@@ -550,6 +552,8 @@ const syntaxRules = {
         control: ["if", "elif", "else", "for", "while", "break", "continue", "return", "in"],
         commentPattern: /(#.*)/g 
     },
+
+    // === LUA ===
     lua: {
         methods: [
             "print",
