@@ -17,14 +17,6 @@ function ba(whichElement)
     document.body.append(whichElement);
 }
 
-/*
-function cl(whichMessage)
-{
-    let result = console.log(whichMessage);
-    return result;
-}
-*/
-
 let cl = console.log.bind(console);
 
 function ct(whichText)
